@@ -1,0 +1,63 @@
+{
+  "physical_equation": "rho * cp * dT/dt = k * (d2T/dx2 + d2T/dy2) + Q",
+  "units": {
+    "x": "m",
+    "y": "m",
+    "t": "s",
+    "k": "W/m.K",
+    "rho": "kg/m3",
+    "cp": "J/kg.K",
+    "temperature": "K",
+    "heat_generation": "W/m3"
+  },
+  "geometry": {
+    "length_x_m": 0.1,
+    "length_y_m": 0.1
+  },
+  "grid_resolution": {
+    "nx": 21,
+    "ny": 21
+  },
+  "plate_length_x_m": 0.1,
+  "plate_length_y_m": 0.1,
+  "initial_interior_temperature_k": 600.0,
+  "fixed_boundary_temperature_k": 300.0,
+  "initial_conditions": "Interior temperature 600 K at t=0 s",
+  "boundary_conditions": "All boundary nodes fixed at 300 K for every time step",
+  "heat_generation_w_per_m3": 200000.0,
+  "grid_nx": 21,
+  "grid_ny": 21,
+  "dx_m": 0.005,
+  "dy_m": 0.005,
+  "simulation_duration_s": 10.0,
+  "dt_s": 0.5,
+  "time_snapshot_count": 21,
+  "material_count": 30,
+  "material_property_ranges": {
+    "k_W_per_m_K": [
+      10.0,
+      50.0
+    ],
+    "rho_kg_per_m3": [
+      2500.0,
+      8000.0
+    ],
+    "cp_J_per_kg_K": [
+      400.0,
+      900.0
+    ]
+  },
+  "random_seed": 42,
+  "feature_columns": [
+    "x",
+    "y",
+    "t",
+    "k",
+    "rho",
+    "cp"
+  ],
+  "target_column": "temperature",
+  "expected_rows": 277830,
+  "actual_rows": 277830,
+  "method": "2D Backward Euler finite differences with sparse implicit system"
+}
